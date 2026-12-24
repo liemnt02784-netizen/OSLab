@@ -1,0 +1,38 @@
+/* ---------- hiệu ứng hover: chỉ bật khi dùng chuột, để điện thoại không bị kẹt trạng thái ---------- */
+.the-thuat-toan, .nut, .nut-huong-dan, .nut-menu, .loc-nhom button, .chon button, .dropdown-nut, .o { transition: transform .16s ease-out, box-shadow .16s ease-out, background-color .16s, border-color .16s, color .16s; }
+.hinh-the svg, .hinh-the img { transition: transform .35s cubic-bezier(.2,.8,.3,1); }
+.hinh-the, .nhom-ben a, .dieu-huong a, .tab button, .the-thuat-toan h3 { transition: background-color .16s, color .16s, border-color .16s, transform .16s ease-out; }
+.vao-hoc { transition: background-color .16s, color .16s; border-radius: 999px; padding: 2px 10px; margin-right: -10px; } .vao-hoc i { display: inline-block; font-style: normal; transition: transform .2s ease-out; }
+.nhom-ben .hinh-nhom { transition: transform .25s cubic-bezier(.3,1.6,.5,1), background-color .16s; }
+.dropdown-ds li { transition: background-color .1s, padding .14s ease-out; }
+.chan-trang li a { background: linear-gradient(#C9B3FA, #C9B3FA) no-repeat 0 100% / 0 2px; transition: background-size .2s ease-out; }
+
+@media (hover: hover) {
+  /* thẻ trang chủ: nhấc lên, bóng tím, hình phóng nhẹ, mũi tên chạy tới */
+  .the-thuat-toan:hover { transform: translate(-4px,-4px); box-shadow: 8px 8px 0 var(--tim); }
+  .the-thuat-toan:hover .hinh-the { background-color: #DCCBFF; } .the-thuat-toan:hover .hinh-the svg, .the-thuat-toan:hover .hinh-the img { transform: scale(1.06); }
+  .the-thuat-toan:hover h3 { color: var(--tim); } .the-thuat-toan:hover .vao-hoc { background: var(--tim); color: #fff; } .the-thuat-toan:hover .vao-hoc i { transform: translateX(4px); }
+  .the-thuat-toan:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--den); }
+
+  /* nút: nhấc lên khi rê, lún xuống khi bấm */
+  .nut:not(:disabled):hover, .nut-huong-dan:hover, .nut-menu:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--den); }
+  .nut-chinh:not(:disabled):hover { box-shadow: 5px 5px 0 var(--tim-vua), 5px 5px 0 2px var(--den); }
+  .nut:not(:disabled):active, .nut-huong-dan:active, .nut-menu:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--den); }
+  .loc-nhom button:hover { transform: translateY(-2px); box-shadow: 0 3px 0 var(--den); } .loc-nhom button:active { transform: none; box-shadow: none; }
+  .chon button:not([aria-pressed="true"]):hover { transform: translate(-2px,-2px); box-shadow: var(--bong-nho); } .chon button:active { transform: none; box-shadow: none; }
+  .bang-nhap .xoa:hover { transform: rotate(90deg); } .bang-nhap .xoa { transition: transform .2s, color .16s; }
+
+  /* header, tab */
+  .dieu-huong a:not(.dang-chon):hover { background: #fff; color: var(--tim-dam); } .logo { transition: transform .2s; } .logo:hover { transform: rotate(-2deg) scale(1.04); }
+  .tab button:not([aria-pressed="true"]):hover { color: var(--tim-dam); }
+
+  /* thanh bên: hình nhóm nghiêng, dòng đang rê trượt sang phải */
+  .nhom-ben:hover .hinh-nhom { transform: rotate(-6deg) scale(1.08); background-color: #DCCBFF; }
+  .nhom-ben a:not(.dang-chon):hover { color: var(--tim-dam); font-weight: 600; transform: translateX(4px); }
+
+  /* ô nhập, dropdown, công tắc, chân trang */
+  input.o:not(:focus):hover, .dropdown-nut:hover { border-color: var(--tim); box-shadow: 4px 4px 0 var(--tim-vua), 4px 4px 0 1px var(--den); }
+  .dropdown-nut:hover i { background: var(--tim-dam); } .dropdown-ds li.tro { padding-left: 15px; }
+  .cong-tac:hover input { box-shadow: 0 0 0 4px var(--tim-nhat); } .cong-tac:hover input:not(:checked) { background: #B3A5CF; }
+  .chan-trang li a:hover { text-decoration: none; background-size: 100% 2px; }
+}

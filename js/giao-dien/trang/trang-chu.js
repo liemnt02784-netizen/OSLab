@@ -15,7 +15,7 @@
       return '<section class="chu-de"><div class="chu-de-dau"><h2>' + b.ngan + "</h2><p>" + MOTA[b.id][0] + "</p>" +
         (hien.length < muc.length ? '<button type="button" class="nut nut-nho" data-nhom="' + b.id + '">Xem cả ' + muc.length + " bài</button>" : "") + '</div><div class="luoi-the">' +
         hien.map(function (a) {
-          return '<a class="the-thuat-toan" href="hoc.html?tt=' + b.id + "&alg=" + a[0] + '"><div class="hinh-the">' + OSV.hinhThe(b.id, a[0]) + "</div><h3>" + a[1] + "</h3><p>" + MOTA[b.id][1][a[0]] + '</p><div class="nhan-the"><span class="huy-hieu">' + b.tuan + '</span><span class="vao-hoc">Học ngay →</span></div></a>';
+          return '<a class="the-thuat-toan" href="hoc.html?tt=' + b.id + "&alg=" + a[0] + '"><div class="hinh-the">' + OSV.hinhThe(b.id, a[0]) + "</div><h3>" + a[1] + "</h3><p>" + MOTA[b.id][1][a[0]] + '</p><div class="nhan-the"><span class="huy-hieu">' + b.tuan + '</span><span class="vao-hoc">Học ngay <i>→</i></span></div></a>';
         }).join("") + "</div></section>";
     }).join("");
     document.getElementById("khong-thay").hidden = tong > 0;

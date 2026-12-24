@@ -26,7 +26,7 @@ js/giao-dien/
   thanh-phan/             dropdown, thanh điều khiển, form đề, đoán bước, thanh bên, hướng dẫn từng chỗ
   noi-dung/               lời và hình: cách giải, hướng dẫn, mô tả, hình nhóm, hình thẻ
   trang/                  ráp các phần lại cho trang chủ, bài học, so sánh
-css/                      nen, dropdown, huong-dan, mỗi trang một tệp, man-hinh-nho nạp cuối
+css/                      nen, dropdown, huong-dan, hover, mỗi trang một tệp, man-hinh-nho nạp cuối
 ```
 
 Thêm một nhóm bài: viết thuật toán ở `mien/`, khai báo ở `danh-muc.js` và `giai.js`, thêm màn hình ở `giao-dien/bai/`, lời hướng dẫn ở `noi-dung/huong-dan.js`, rồi thêm thẻ `<script>` vào các trang.

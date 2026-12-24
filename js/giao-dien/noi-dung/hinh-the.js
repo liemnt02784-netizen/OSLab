@@ -29,7 +29,7 @@
       if (alg === "first" && i > k) s += mo(x, y, 38, h);
       if (h < can) s += duong("M" + (x + 14) + " 139l10 10m0-10l-10 10", "#C81E1E", 4);
     });
-    if (alg === "first") return s + ten(24, 62, 41, 90, C, 4.500, 38, 66) + ten(47, 86, 90, 44, C, 4.500, 56, 26) + duong("M85 144l6 6 11-12", "#15803D", 4.500);
+    if (alg === "first") return s + ten(14, 60, 35, 88, C, 4.500, 32, 62) + ten(56, 86, 90, 42, C, 4.500, 60, 26) + duong("M85 144l6 6 11-12", "#15803D", 4.500);
     return s + ten(43 + k * 50, alg === "best" ? 38 : 4, 43 + k * 50, alg === "best" ? 68 : 25, C, 5) + chu(43 + k * 50, 151, alg === "best" ? "MIN" : "MAX", 15, T);
   }
 
@@ -54,7 +54,8 @@
   function dia(alg) {
     var yc = [46, 76, 146, 186], dau = 106, cham = alg === "scan" || alg === "cscan";
     var thuTu = { fcfs: [2, 4, 3, 1], sstf: [2, 1, 3, 4], scan: [4, 3, 1, 2], cscan: [3, 4, 1, 2], look: [4, 3, 1, 2], clook: [3, 4, 1, 2] }[alg], s = "";
-    function nhay(a, b, tren, h, mau) { var d = tren ? -1 : 1; return ten(a, 80 + d * 14, b, 80 + d * 15, mau, 4.500, (a + b) / 2, 80 + d * h); }
+    function nhay(a, b, tren, h, mau) { var d = tren ? -1 : 1, x = b > a ? 5 : -5; a += x; b -= x;      /* chừa khe để mũi tên này không dính mũi tên kế */
+      return ten(a, 80 + d * 14, b, 80 + d * 15, mau, 4.500, (a + b) / 2, 80 + d * h); }
     if (alg === "fcfs") s = nhay(108, 184, true, 70, T) + nhay(186, 46, false, 112, X) + nhay(48, 144, true, 118, T) + nhay(144, 78, false, 62, X);
     else if (alg === "sstf") s = nhay(104, 78, true, 50, X) + nhay(74, 48, true, 50, X) + nhay(48, 144, false, 96, T) + nhay(150, 184, true, 54, T);
     else if (alg === "scan") s = duong("M106 48H188a29 32 0 0 1 29 32", T, 5) + ten(217, 80, 44, 112, X, 5, 217, 112, "").replace(/Q217 112 44 112/, "a29 32 0 0 1-29 32H44");
