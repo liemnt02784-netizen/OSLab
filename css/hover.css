@@ -8,10 +8,10 @@
 .chan-trang li a { background: linear-gradient(#C9B3FA, #C9B3FA) no-repeat 0 100% / 0 2px; transition: background-size .2s ease-out; }
 
 @media (hover: hover) {
-  /* thẻ trang chủ: nhấc lên, bóng tím, hình phóng nhẹ, mũi tên chạy tới */
-  .the-thuat-toan:hover { transform: translate(-4px,-4px); box-shadow: 8px 8px 0 var(--tim); }
+  /* thẻ trang chủ: nhấc lên, bóng đen dài ra, hình phóng nhẹ, mũi tên chạy tới */
+  .the-thuat-toan:hover { transform: translate(-4px,-4px); box-shadow: 8px 8px 0 var(--den); }
   .the-thuat-toan:hover .hinh-the { background-color: #DCCBFF; } .the-thuat-toan:hover .hinh-the svg, .the-thuat-toan:hover .hinh-the img { transform: scale(1.06); }
-  .the-thuat-toan:hover h3 { color: var(--tim); } .the-thuat-toan:hover .vao-hoc { background: var(--tim); color: #fff; } .the-thuat-toan:hover .vao-hoc i { transform: translateX(4px); }
+  .the-thuat-toan:hover h3 { color: var(black); } .the-thuat-toan:hover .vao-hoc { background: var(--tim); color: #fff; } .the-thuat-toan:hover .vao-hoc i { transform: translateX(4px); }
   .the-thuat-toan:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--den); }
 
   /* nút: nhấc lên khi rê, lún xuống khi bấm */
