@@ -17,6 +17,8 @@
 .the-thuat-toan h3 { margin: 0 0 4px; font-size: 17px; } .the-thuat-toan p { margin: 0 0 14px; font-size: 14px; color: var(--chu-phu); flex: 1; }
 .nhan-the { display: flex; align-items: center; gap: 8px; font-size: 13px; } .nhan-the .huy-hieu { font-size: 13px; } .vao-hoc { margin-left: auto; color: var(--tim); font-weight: 600; }
 .khong-thay { padding: 32px 0; color: var(--chu-phu); }
+/* trang ngắn hơn màn hình thì chân trang vẫn nằm sát đáy */
+body:has(> .chan-trang) { display: flex; flex-direction: column; min-height: 100vh; } body > .noi-dung-chu { flex: 1 0 auto; width: 100%; }
 .chan-trang { background: var(--tim-dam); border-top: 5px solid var(--den); color: #E4D9FB; font-size: 15px; }
 .chan-trong { display: grid; grid-template-columns: 1.3fr 1.2fr 1fr; gap: 32px 48px; max-width: 1240px; margin: 0 auto; padding: 36px 24px 40px; }
 .chan-trang p { margin: 8px 0 0; max-width: 42ch; } .chan-trang h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #C9B3FA; }
