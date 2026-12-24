@@ -4,7 +4,7 @@
 .nhom-ben + .nhom-ben { margin-top: 18px; }
 .nhom-ben h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 16px; line-height: 1.25; color: var(--den); }
 .nhom-ben a { display: block; margin-left: 18px; padding: 6px 12px; border-left: 2.5px solid var(--vien); border-radius: 0 8px 8px 0; color: var(--chu); font-size: 15px; font-weight: 500; text-decoration: none; }
-.nhom-ben a:hover { background: var(--tim-nhat); border-left-color: var(--tim); }
+.nhom-ben a:hover { background: var(--tim-nhat); border-left-color: var(--den); }
 .nhom-ben a.dang-chon { margin: 4px 4px 4px 18px; background: var(--tim); color: #fff; border: 2px solid var(--den); border-radius: 8px; box-shadow: var(--bong-nho); font-weight: 700; }
 .noi-dung { padding: 26px 32px 60px; max-width: 1240px; width: 100%; min-width: 0; }
 .dau-trang { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 18px; }

@@ -2,7 +2,7 @@
 .mo-dau { background: linear-gradient(180deg, var(--tim-nhat), #fff); border-bottom: 1px solid var(--vien); padding-top: 3px; }
 .mo-dau-trong { max-width: 1240px; margin: 0 auto; padding: 26px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; }
 .mo-dau h1 { margin: 0; font-size: 30px; line-height: 1.3; } .mo-dau h1 span { color: var(--tim); }
-.o-tim { flex: 0 1 380px; } .o-tim input { width: 100%; font-size: 16px; padding: 9px 16px; border: 2px solid var(--den); border-radius: 999px; background: #fff; } .o-tim input:focus { outline: none; border-color: var(--tim); box-shadow: 0 0 0 4px var(--tim-nhat); }
+.o-tim { flex: 0 1 380px; } .o-tim input { width: 100%; font-size: 16px; padding: 9px 16px; border: 2px solid var(--den); border-radius: 999px; background: #fff; } .o-tim input:focus { outline: none; box-shadow: 4px 4px 0 var(--den); }
 .noi-dung-chu { max-width: 1240px; margin: 0 auto; padding: 22px 24px 56px; }
 .loc-nhom { display: flex; flex-wrap: wrap; gap: 10px; }
 .loc-nhom button { font-weight: 600; font-size: 14px; color: var(--den); background: #fff; border: 2px solid var(--den); border-radius: 999px; padding: 4px 14px; white-space: nowrap; }

@@ -2,7 +2,7 @@
 .dropdown { position: relative; display: inline-block; max-width: 100%; }
 .dropdown-nut { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 6px 7px 6px 13px; font: 600 15px/1.5 var(--font); text-align: left; }
 .dropdown-nut:hover { background: var(--tim-nhat); }
-.dropdown-nut[aria-expanded="true"] { background: var(--tim-nhat); border-color: var(--tim); box-shadow: 3px 3px 0 var(--tim); }
+.dropdown-nut[aria-expanded="true"] { background: var(--tim-nhat); }
 .dropdown-chu { display: grid; min-width: 0; } .dropdown-chu span { grid-area: 1 / 1; white-space: nowrap; } .dropdown-chu .an { visibility: hidden; }
 .dropdown-nut i { flex: none; display: grid; width: 25px; height: 25px; background: var(--tim); border: 2px solid var(--den); border-radius: 7px; transition: transform .15s; }
 .dropdown svg { width: 100%; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
