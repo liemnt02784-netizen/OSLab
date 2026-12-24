@@ -14,7 +14,7 @@
     var g = Math.atan2(y2 - cy, x2 - cx), d = 10, a = [g + 2.45, g - 2.45].map(function (r) { return (x2 + d * Math.cos(r)).toFixed(1) + " " + (y2 + d * Math.sin(r)).toFixed(1); });
     return duong("M" + x1 + " " + y1 + "Q" + cx + " " + cy + " " + x2 + " " + y2, mau, day || 4.500, them) + duong("M" + a[0] + "L" + x2 + " " + y2 + "L" + a[1], mau, day || 4.500);
   }
-  function mo(x, y, w, h) { return '<rect x="' + (x - 2) + '" y="' + (y - 2) + '" width="' + (w + 7) + '" height="' + (h + 7) + '" fill="#EBE1FD" opacity=".6"/>'; }
+  function mo(hinh) { return '<g opacity=".42">' + hinh + "</g>"; }      // làm mờ chính hình đó, không phủ màu lên nền
   function thung(x, y, s) {              // ổ đĩa I/O, tâm (x, y)
     return '<path d="M' + (x - 23) + " " + (y - 13) + "v26a23 8 0 0 0 46 0v-26" + '" fill="#fff" stroke="' + D + '" stroke-width="3"/><ellipse cx="' + x + '" cy="' + (y - 13) + '" rx="23" ry="8" fill="' + V + '" stroke="' + D + '" stroke-width="3"/>' + chu(x, y + 13, s || "I/O", 15);
   }
@@ -24,9 +24,8 @@
     var cao = [28, 74, 50, 96], can = 40, k = OSV.capPhat.chay(alg, cao, [can]).ketQua.viTri[0], s = duong("M14 129H226", D, 3);
     cao.forEach(function (h, i) {
       var x = 24 + i * 50, y = 126 - h;
-      s += hop(x, y, 38, h, "#fff", 3);
+      s += alg === "first" && i > k ? mo(hop(x, y, 38, h, "#fff", 3)) : hop(x, y, 38, h, "#fff", 3);
       if (i === k) s += '<rect x="' + x + '" y="' + (126 - can) + '" width="38" height="' + can + '" fill="' + C + '" stroke="' + D + '" stroke-width="3"/>' + chu(x + 19, 112, "P", 18);
-      if (alg === "first" && i > k) s += mo(x, y, 38, h);
       if (h < can) s += duong("M" + (x + 14) + " 139l10 10m0-10l-10 10", "#C81E1E", 4);
     });
     if (alg === "first") return s + ten(14, 60, 35, 88, C, 4.500, 32, 62) + ten(56, 86, 90, 42, C, 4.500, 60, 26) + duong("M85 144l6 6 11-12", "#15803D", 4.500);
@@ -45,7 +44,10 @@
     // LRU đếm ngược về trước, OPTIMAL nhìn về sau
     var lui = alg === "lru", day = lui ? [2, 0, 3, 0, 4] : [4, 2, 3, 0, 3], dem = lui ? [3, "", 2, 1, ""] : ["", 1, 2, 3, ""], ra = lui ? 0 : 3, nay = lui ? 4 : 0;
     function X0(i) { return 18 + i * 42; }
-    return day.map(function (n, i) { return o(X0(i), 66, 34, 38, i === ra ? C : i === nay ? T : "#fff", n, 19, i === nay ? "#fff" : D) + (dem[i] ? so(X0(i) + 17, 126, dem[i], i === ra) : i === nay ? "" : mo(X0(i), 66, 34, 38)); }).join("") +
+    return day.map(function (n, i) {
+      var khoi = o(X0(i), 66, 34, 38, i === ra ? C : i === nay ? T : "#fff", n, 19, i === nay ? "#fff" : D);
+      return dem[i] ? khoi + so(X0(i) + 17, 126, dem[i], i === ra) : i === nay ? khoi : mo(khoi);
+    }).join("") +
       ten(X0(nay) + 17, 58, X0(ra) + 17, 57, C, 5, (X0(nay) + X0(ra)) / 2 + 17, lui ? -8 : 2) +
       (lui ? "" : duong("M176 26c10-15 34-15 44 0-10 15-34 15-44 0z", D, 3.500) + '<circle cx="198" cy="26" r="6" fill="' + T + '"/>');
   }
@@ -102,7 +104,7 @@
     // chỉ so ô CPU đầu tiên của mỗi chuỗi
     if (alg === "sjf") return [[T, 2, 5, "P1", 28], [X, 4, 1, "P2", 98]].map(function (p, i) {
       var a = 16 + p[1] * 9, b = 16 + p[2] * 9, y = p[4], x = 42;
-      return chu(22, y + 23, p[3], 16, p[0]) + o(x, y, a, 32, p[0], p[1], 17, "#fff") + (hop(x + a + 6, y + 8, 14, 16, "#fff", 3) + o(x + a + 26, y, b, 32, p[0], p[2], 17, "#fff") + mo(x + a + 6, y, b + 20, 32));
+      return chu(22, y + 23, p[3], 16, p[0]) + o(x, y, a, 32, p[0], p[1], 17, "#fff") + mo(hop(x + a + 6, y + 8, 14, 16, "#fff", 3) + o(x + a + 26, y, b, 32, p[0], p[2], 17, "#fff"));
     }).join("") + '<rect x="36" y="20" width="47" height="50" rx="8" fill="none" stroke="' + C + '" stroke-width="4"/>' + ten(60, 74, 172, 80, C, 5, 74, 86) + chip(206, 80, 21);
     // người vừa xong I/O đẩy người đang chạy ra
     if (alg === "srtf") return chip(122, 50, 24) + thung(38, 114) + o(68, 97, 44, 34, X, "P2", 16, "#fff") + ten(88, 91, 99, 79, C, 6) + o(186, 14, 44, 34, T, "P1", 16, "#fff") + ten(158, 46, 182, 34, T, 4.500, undefined, undefined, ' stroke-dasharray="7 7"') + chu(91, 150, "còn 1", 13) + chu(208, 68, "còn 4", 13);
