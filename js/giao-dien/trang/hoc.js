@@ -8,7 +8,7 @@
   // ---------- các thành phần ----------
   var doan = OSV.doanBuoc($("cau-hoi"), $("diem"), function (i) { dk.may.vt = i; dk.hien(); hien(); dk.focusTien(); });
   var dk = OSV.dieuKhien($("dieu-khien"), {
-    khiDoi: function () { doan.dong(); hien(); }, veLai: hien,
+    khiDoi: function () { doan.dong(); hien(); if (kq && dk.may.vt && OSV.ve.gapForm()) OSV.ve.hienBuoc($("san-khau"), document.querySelector(".giai-thich")); }, veLai: hien,
     chan: function (d) {
       if (!$("che-do-doan").checked || !kq.buoc[d].hoi || doan.daHoi(d)) return false;
       doan.hoi(d, kq.buoc[d].hoi); return true;
@@ -27,10 +27,11 @@
     ben.ve(bai.id, S.alg);
   }
   function hien() {
-    var b = kq.buoc[dk.may.vt], sk = $("san-khau");
-    sk.innerHTML = man.ve(kq, b, sk.clientWidth - 40);
+    var b = kq.buoc[dk.may.vt], sk = $("san-khau"), nho = OSV.ve.manNho();
+    sk.innerHTML = man.ve(kq, b, sk.clientWidth - (nho ? 20 : 40), nho && "nho");
     var cg = sk.querySelector(".chu-giai");          // chú thích nằm trên khung vẽ
     $("chu-thich").innerHTML = cg ? cg.innerHTML : ""; if (cg) cg.remove();
+    var tr = sk.querySelector(".truot"); $("goi-y-vuot").hidden = !(nho && tr && tr.scrollWidth > tr.clientWidth + 1);
     OSV.ve.theoDoi(sk);
     $("so-buoc").textContent = "Bước " + (dk.may.vt + 1) + "/" + kq.buoc.length;
     $("loi-giang").innerHTML = b.html;

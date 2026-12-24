@@ -33,6 +33,9 @@
     cpu: [RWT, "#the-phu"], "cpu-io": [RWT, "#the-phu"],
     "tong-hop": ["Khung dưới cùng là chuỗi CPU – I/O của cả ba tiến trình, dùng làm đề cho yêu cầu 3.", "#the-phu"]
   };
+  var DT = OSV.ve ? OSV.ve.gapForm : function () { return matchMedia("(max-width: 700px), (max-height: 480px)").matches; };      // đang xem bằng điện thoại
+  function suaDe() { return DT() ? "Bấm <b>Sửa đề</b> để mở các ô nhập. " : ""; }
+  function phim() { return DT() ? "" : PHIM; }
   var PHIM = " Phím tắt: <kbd>Space</kbd> <kbd>←</kbd> <kbd>→</kbd>";
 
   OSV.noiDungHuongDan = {
@@ -40,19 +43,19 @@
       var bai = DM.tim(id);
       return { id: id, ten: bai.ngan + ": " + DM.tenAlg(bai, alg), loi: "Web sẽ chỉ từng chỗ trên trang bài học này. Bấm Tiếp để bắt đầu.", muc: [
         ["Chọn thuật toán", "Danh sách mọi nhóm và thuật toán. Đổi thuật toán trong cùng nhóm thì đề đã nhập vẫn giữ nguyên.", "#thanh-ben, #nut-menu"],
-        ["Nhập đề của bạn", (bai.mau.length > 1 ? "Chọn một đề mẫu, hoặc tự nhập. " : "") + NHAP[id](alg), "#the-de"],
-        ["Chạy từng bước", "Bấm <b>Phát</b> để tự chạy, <b>Tiến</b> và <b>Lùi</b> để đi từng bước. Kéo thanh trượt để nhảy tới chỗ cần xem." + PHIM, "#dieu-khien"],
+        ["Nhập đề của bạn", (bai.mau.length > 1 ? "Chọn một đề mẫu, hoặc tự nhập. " : "") + suaDe() + NHAP[id](alg), "#the-de"],
+        ["Chạy từng bước", "Bấm <b>Phát</b> để tự chạy, <b>Tiến</b> và <b>Lùi</b> để đi từng bước. Kéo thanh trượt để nhảy tới chỗ cần xem." + phim(), "#dieu-khien"],
         ["Đọc hình", HINH[id](alg), "#san-khau"],
         ["Xem kết quả", KET[id][0], KET[id][1]],
-        ["Tự kiểm tra", "Bật <b>Đoán bước tiếp theo</b>, web hỏi bạn trước khi vẽ bước quan trọng.", "#hop-doan"],
+        ["Tự kiểm tra", (DT() ? "Bấm <b>Sửa đề</b> rồi bật" : "Bật") + " <b>Đoán bước tiếp theo</b>, web hỏi bạn trước khi vẽ bước quan trọng.", "#hop-doan, .nut-sua-de"],
         ["Xem cách giải", "Tab <b>Cách giải</b> có ý tưởng, các bước làm bài và chỗ dễ sai của thuật toán này.", "#tab"]
       ] };
     },
     soSanh: function (id) {
       var bai = DM.tim(id), nhieu = bai.algs.length > 4;
       return { id: id, ten: "So sánh: " + bai.ngan, loi: "Web sẽ chỉ cách đặt các thuật toán cạnh nhau. Bấm Tiếp để bắt đầu.", muc: (nhieu ? [["Chọn hai thuật toán", "Nhóm này có " + bai.algs.length + " thuật toán, bạn chọn hai cái để đặt cạnh nhau. Chọn trùng thì hai bên đổi chỗ.", "#chon-hai"]] : []).concat([
-        ["Nhập một đề chung", NHAP[id](), "#the-de"],
-        ["Chạy cùng lúc", "Bấm <b>Phát</b> một lần, mọi hình chạy cùng nhịp nên so được ở từng thời điểm." + PHIM, "#dieu-khien"],
+        ["Nhập một đề chung", suaDe() + NHAP[id](), "#the-de"],
+        ["Chạy cùng lúc", "Bấm <b>Phát</b> một lần, mọi hình chạy cùng nhịp nên so được ở từng thời điểm." + phim(), "#dieu-khien"],
         ["Đọc hình", HINH[id](), "#luoi"],
         ["So kết quả", "Chạy tới cuối thì hiện kết quả. Màu xanh lá là tốt nhất trong đề đang nhập.", "#ket-ss"]
       ]) };

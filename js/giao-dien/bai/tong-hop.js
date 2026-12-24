@@ -28,7 +28,7 @@
       S.swap = $("f-swap").value; S.cpu = $("f-cpu").value; S.hai = $("f-hai").checked; if ($("f-q")) S.q = $("f-q").value;
     },
     ve: function (r, b, rong, gon) {
-      if (r.yeuCau === "1") return '<p class="phu-de">P' + (r.p + 1) + ", " + r.de.f + " frame, " + r.tenTT + "</p>" + OSV.ve.thayTrang(r.bang, b);
+      if (r.yeuCau === "1") return '<p class="phu-de">P' + (r.p + 1) + ", " + r.de.f + " frame, " + r.tenTT + "</p>" + OSV.ve.thayTrang(r.bang, b, gon === "nho" && rong);
       return r.yeuCau === "2" ? veVietChuoi(r, b) : DP.ve(r, b, rong, gon);
     },
     phu: function (r, b) {

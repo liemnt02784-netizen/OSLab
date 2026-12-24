@@ -69,18 +69,18 @@
 
   // ---------- vẽ ----------
   function hien() {
-    var vt = dk.may.vt, m = nhip[vt], o = $("luoi").querySelectorAll(".o-ss"), chuGiai = [], het = true;
+    var dt = OSV.ve.manNho(), vt = dk.may.vt, m = nhip[vt], o = $("luoi").querySelectorAll(".o-ss"), chuGiai = [], het = true;
     var nho = chay[0].kq.ket.map(function (_, k) { return Math.min.apply(null, chay.map(function (c) { return c.kq.ket[k].v; })); });
     chay.forEach(function (c, i) {
       var b = buocTai(c.kq, m), hinh = o[i].querySelector(".hinh"), thu = o[i].querySelector(".thu");
       thu.style.zoom = 1;
-      thu.innerHTML = man.ve(c.kq, b, Math.max(440, hinh.clientWidth), true);
+      thu.innerHTML = man.ve(c.kq, b, dt ? hinh.clientWidth : Math.max(440, hinh.clientWidth), dt ? "nho" : true);
       var cg = thu.querySelector(".chu-giai");
       if (cg) { cg.querySelectorAll(":scope > span").forEach(function (s) { if (chuGiai.indexOf(s.outerHTML) < 0) chuGiai.push(s.outerHTML); }); cg.remove(); }
       c.xong = b === c.kq.buoc[c.kq.buoc.length - 1]; het = het && c.xong;
       o[i].querySelector(".loi-ss").innerHTML = b.html;
     });
-    thuNho(o);
+    if (dt) o.forEach(function (x) { OSV.ve.theoDoi(x); }); else thuNho(o);
     chay.forEach(function (c, i) {
       o[i].querySelector(".ket").innerHTML = c.xong ? c.kq.ket.map(function (k, j) { return "<span" + (het && k.v === nho[j] ? ' class="tot"' : "") + ">" + nhan(k) + "</span>"; }).join("") : "";
     });
@@ -92,7 +92,7 @@
   function thuNho(o) {
     var tiLe = 1;
     o.forEach(function (x) { x.querySelectorAll(".cuon, .truot, .thu").forEach(function (e) { var du = e.scrollWidth - e.clientWidth, r = x.querySelector(".hinh").clientWidth; if (du > 1) tiLe = Math.min(tiLe, r / (r + du)); }); });
-    o.forEach(function (x) { x.querySelector(".thu").style.zoom = Math.max(innerWidth < 700 ? .8 : .62, tiLe); OSV.ve.theoDoi(x); });
+    o.forEach(function (x) { x.querySelector(".thu").style.zoom = Math.max(.62, tiLe); OSV.ve.theoDoi(x); });
   }
   function nhan(k) {
     if (bai.id === "cap-phat") return "Treo: " + k.chu;

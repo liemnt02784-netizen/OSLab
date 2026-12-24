@@ -16,5 +16,19 @@
     });
   }
 
-  OSV.ve = { mau: mau, theoDoi: theoDoi };
+  // Điện thoại: các hàm vẽ nhận gon = "nho" và tự xếp lại cho vừa bề ngang
+  function manNho() { return matchMedia("(max-width: 700px)").matches; }
+
+  // Điện thoại: hình dài thì cuộn trang để bước đang xét không nằm dưới khung lời giảng
+  function hienBuoc(sk, loi) {
+    var o = sk.querySelector(".ht"), d = sk.querySelector("[marker-end]") || (o && o.closest(".cuon")) || sk.querySelector(".so-do") || sk;
+    var r = d.getBoundingClientRect(), day = innerHeight - (manNho() ? parseFloat(getComputedStyle(loi).bottom) + loi.offsetHeight : 64) - 12, di = 0;
+    if (r.bottom > day) di = Math.min(r.bottom - day, Math.max(0, r.top - 8)); else if (r.top < 8) di = r.top - 8;
+    if (Math.abs(di) > 2) scrollBy({ top: di, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
+  // Màn hình phải gập form: điện thoại đứng hoặc xoay ngang
+  function gapForm() { return manNho() || matchMedia("(max-height: 480px)").matches; }
+
+  OSV.ve = { gapForm: gapForm, hienBuoc: hienBuoc, manNho: manNho, mau: mau, theoDoi: theoDoi };
 })(globalThis.OSV = globalThis.OSV || {});

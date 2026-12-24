@@ -17,7 +17,7 @@
 
 /* ---------- nhập đề ---------- */
 .de { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end; }
-#form { display: contents; }
+#form { display: contents; } .nut-sua-de, .goi-y-vuot { display: none; } .nut-menu { white-space: nowrap; }
 .de .dong { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end; min-width: 0; max-width: 100%; }
 .nhom { display: flex; flex-direction: column; gap: 4px; min-width: 0; max-width: 100%; }
 .nhom > label, .nhom > .nhan, .bang-nhap th { font-size: 13px; font-weight: 500; color: var(--chu-phu); text-align: left; }

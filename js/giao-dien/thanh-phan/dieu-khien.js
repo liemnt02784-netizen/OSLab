@@ -27,13 +27,13 @@
     q("nut-phat").onclick = may.batTat;
     keo.oninput = function () { may.dung(); may.dat(+keo.value); };
     document.addEventListener("keydown", function (e) {
-      if (e.defaultPrevented || goc.offsetParent === null || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.defaultPrevented || !goc.getClientRects().length || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.target.closest("input:not([type=range]):not([type=checkbox]), textarea, .dropdown")) return;
       if (e.key === "ArrowRight") { e.preventDefault(); di(may.vt + 1); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); di(may.vt - 1); }
       else if (e.key === " " && !e.target.closest("button, a, input")) { e.preventDefault(); may.batTat(); }
     });
-    var cho; window.addEventListener("resize", function () { clearTimeout(cho); cho = setTimeout(function () { if (may.so && goc.offsetParent !== null) o.veLai(); }, 120); });
+    var cho; window.addEventListener("resize", function () { clearTimeout(cho); cho = setTimeout(function () { if (may.so && goc.getClientRects().length) o.veLai(); }, 120); });
 
     return {
       may: may, hien: hienViTri,

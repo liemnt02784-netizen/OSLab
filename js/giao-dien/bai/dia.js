@@ -15,6 +15,6 @@
         (motChieu(S.alg) ? '<div class="dong">' + N.cong("f-nhay", S.nhay, "Cộng cả quãng nhảy về đầu bên kia") + "</div>" : "");
     },
     doc: function (S) { S.yc = $("f-yc").value; S.dau = $("f-dau").value; S.max = $("f-max").value; if ($("f-nhay")) S.nhay = $("f-nhay").checked; },
-    ve: function (r, b, rong, gon) { return chuGiai(r) + OSV.ve.dia(r.kq, r.de, b, gon && rong); }
+    ve: function (r, b, rong, gon) { return chuGiai(r) + OSV.ve.dia(r.kq, r.de, b, gon && rong, gon === "nho"); }
   };
 })(globalThis.OSV = globalThis.OSV || {});

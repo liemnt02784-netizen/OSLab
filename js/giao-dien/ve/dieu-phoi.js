@@ -4,12 +4,12 @@
 
   // ---------- Sơ đồ điều phối vẽ như thầy: trục giờ, P1.., I/O.., hàng Ready ----------
   function dieuPhoi(kq, b, rong, gon) {  // gon: cột giờ hẹp hơn, cho trang So sánh
-    var n = kq.ds.length, het = kq.het, T = b.t, sauCap = b.pha !== "vao", coIO = kq.ds.some(function (d) { return d.chuoi.length > 1; });
+    var nho = gon === "nho", n = kq.ds.length, het = kq.het, T = b.t, sauCap = b.pha !== "vao", coIO = kq.ds.some(function (d) { return d.chuoi.length > 1; });
     var cacIO = coIO ? kq.io.filter(function (d, i, a) { return a.indexOf(d) === i; }).sort() : [];
-    var NL = 74, u = Math.max(gon ? 34 : 46, Math.min(66, ((rong || 900) - NL - 70) / Math.max(het, 1))), hP = 50, X0 = 22;
+    var NL = nho ? 46 : 74, u = Math.max(nho ? 27 : gon ? 34 : 46, Math.min(66, ((rong || 900) - NL - (nho ? 48 : 70)) / Math.max(het, 1))), hP = nho ? 40 : 50, hR = nho ? 36 : 42, X0 = nho ? 15 : 22;
     var y0 = 34, yP = y0 + 52, ySep = yP + n * hP - 22, yI = ySep + 46, yD = coIO ? yI + cacIO.length * hP - 12 : ySep + 26;
     var sauR = 1; Object.keys(kq.anh).forEach(function (t) { sauR = Math.max(sauR, kq.anh[t].ds.length); });
-    var H = yD + 28 + sauR * 42, W = X0 + het * u + 44;
+    var H = yD + 28 + sauR * hR, W = X0 + het * u + 44;
     function x(t) { return X0 + t * u; }
     function line(c, x1, y1, x2, y2, m) { return '<line class="' + c + '"' + (m ? ' style="stroke:' + m + '"' : "") + ' x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>'; }
     function truc(y) {
@@ -17,10 +17,10 @@
       for (var t = 0; t <= het; t++) s += line("truc", x(t), y - 7, x(t), y + 7);
       return s;
     }
-    var trai = "", s = '<rect class="dai-ht" x="' + (x(T) - 13) + '" y="0" width="26" height="' + H + '" rx="6"/>', t;
+    var trai = "", s = '<rect class="dai-ht" x="' + (x(T) - (nho ? 11 : 13)) + '" y="0" width="' + (nho ? 22 : 26) + '" height="' + H + '" rx="6"/>', t;
     for (t = 0; t <= het; t++) s += '<text x="' + x(t) + '" y="16" text-anchor="middle" font-size="15" font-weight="800">' + t + "</text>";
     s += truc(y0);
-    trai += '<text x="' + (NL - 8) + '" y="' + (y0 + 5) + '" text-anchor="end" font-size="15" font-weight="800" style="fill:#6D34D6">' + OSV.dieuPhoi.TEN[kq.alg] + "</text>";
+    trai += '<text x="' + (NL - (nho ? 5 : 8)) + '" y="' + (y0 + 5) + '" text-anchor="end" font-size="15" font-weight="800" style="fill:#6D34D6">' + OSV.dieuPhoi.TEN[kq.alg] + "</text>";
 
     var soDaGhi = {};
     function so(t, y, cam, p) {
@@ -37,7 +37,7 @@
     }
     for (var p = 0; p < n; p++) (function (p) {
       var y = yP + p * hP;
-      trai += '<text class="nhan-p" x="' + (NL - 8) + '" y="' + (y + 5) + '" style="fill:' + mau(p) + '">P' + (p + 1) + "</text>";
+      trai += '<text class="nhan-p" x="' + (NL - (nho ? 5 : 8)) + '" y="' + (y + 5) + '" style="fill:' + mau(p) + '">P' + (p + 1) + "</text>";
       s += line("nen-dong", x(0), y, x(het) + 26, y);
       var c = kq.doan.cpu.filter(function (d) { return d.p === p; });
       kq.doan.ready.filter(function (d) { return d.p === p; }).forEach(function (d) { s += doan(d, y, true); });
@@ -50,7 +50,7 @@
 
     cacIO.forEach(function (tb, k) {
       var y = yI + k * hP, chung = kq.io.filter(function (d) { return d === tb; }).length > 1;
-      trai += '<text class="nhan-p" x="' + (NL - 8) + '" y="' + (y + 5) + '">' + (kq.tenIO ? kq.tenIO[tb] : cacIO.length > 1 ? "I/O" + (tb + 1) : "I/O") + "</text>";
+      trai += '<text class="nhan-p" x="' + (NL - (nho ? 5 : 8)) + '" y="' + (y + 5) + '">' + (kq.tenIO ? kq.tenIO[tb] : cacIO.length > 1 ? "I/O" + (tb + 1) : "I/O") + "</text>";
       s += line("nen-dong", x(0), y, x(het) + 26, y);
       kq.doan.io.filter(function (d) { return d.tb === tb && d.a <= T; }).forEach(function (d) {
         s += doan(d, y, false) + so(d.a, y, false, d.p); if (d.b <= T) s += so(d.b, y, false, d.p);
@@ -62,7 +62,7 @@
     });
 
     s += truc(yD);
-    trai += '<text class="nhan-p" x="' + (NL - 8) + '" y="' + (yD + 38) + '">Ready</text>';
+    trai += '<text class="nhan-p" x="' + (NL - (nho ? 5 : 8)) + '" y="' + (yD + 38) + '">Ready</text>';
     var truoc = null;
     for (t = 0; t <= Math.min(T, het); t++) {
       var a = kq.anh[t]; if (!a) continue;
@@ -72,14 +72,14 @@
       truoc = chon === null ? khoa : null;
       if (!a.ds.length) { if (t < het) s += '<text class="r" x="' + x(t) + '" y="' + (yD + 38) + '">/</text>'; continue; }
       a.ds.forEach(function (r, k) {
-        var Y = yD + 38 + k * 42;
+        var Y = yD + 38 + k * hR;
         // P ở giữa bên trái, số trên (CPU còn cần) và số dưới (số tiến trình) thẳng cột, cách đều chữ P
         var hai = String(r.con).length > 1 ? 3 : 0, m = ' style="fill:' + mau(r.p) + '"';
         s += '<text class="r"' + m + ' x="' + (x(t) - 5 - hai) + '" y="' + Y + '">P</text><text class="r nho"' + m + ' x="' + (x(t) + 2 - hai) + '" y="' + (Y - 7) + '">' + r.con + '</text><text class="r nho"' + m + ' x="' + (x(t) + 2 - hai) + '" y="' + (Y + 5) + '">' + (r.p + 1) + "</text>";
-        if (chon === k) s += '<ellipse class="khoanh" style="stroke:' + mau(r.p) + '" cx="' + x(t) + '" cy="' + (Y - 5.5) + '" rx="' + (gon ? 16 : 20) + '" ry="18"/>';
+        if (chon === k) s += '<ellipse class="khoanh" style="stroke:' + mau(r.p) + '" cx="' + x(t) + '" cy="' + (Y - 5.5) + '" rx="' + (nho ? 14 : gon ? 16 : 20) + '" ry="18"/>';
       });
     }
-    return '<div class="so-do"><svg width="' + NL + '" height="' + H + '">' + trai + '</svg><div class="truot" data-x="' + x(T) + '"><svg width="' + W + '" height="' + H + '" role="img" aria-label="Sơ đồ điều phối đến thời điểm ' + T + '">' + s + "</svg></div></div>";
+    return '<div class="so-do' + (nho ? " nho" : "") + '"><svg width="' + NL + '" height="' + H + '">' + trai + '</svg><div class="truot" data-x="' + x(T) + '"><svg width="' + W + '" height="' + H + '" role="img" aria-label="Sơ đồ điều phối đến thời điểm ' + T + '">' + s + "</svg></div></div>";
   }
 
   // r, w, t viết kèm phép tính, hiện dần theo bước cuối

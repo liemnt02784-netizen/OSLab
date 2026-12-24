@@ -16,6 +16,6 @@
         (S.alg === "clock" ? N.cong("f-bit", S.bitNap, "Nạp trang mới với bit = 1 (cách của nhiều sách, thầy dùng bit = 0)") : "") + "</div>";
     },
     doc: function (S) { S.chuoi = $("f-chuoi").value; S.frame = $("f-frame").value; S.napSan = $("f-nap").checked; if ($("f-bit")) S.bitNap = $("f-bit").checked; },
-    ve: function (r, b) { return chuGiai(r.alg, r.kq.soFrame) + OSV.ve.thayTrang(r.kq, b); }
+    ve: function (r, b, rong, gon) { return chuGiai(r.alg, r.kq.soFrame) + OSV.ve.thayTrang(r.kq, b, gon === "nho" && rong); }
   };
 })(globalThis.OSV = globalThis.OSV || {});
