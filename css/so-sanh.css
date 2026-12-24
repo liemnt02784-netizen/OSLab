@@ -1,0 +1,17 @@
+/* ---------- trang so sánh ---------- */
+.trang-ss { max-width: 1480px; margin: 0 auto; padding: 24px 24px 60px; } .trang-ss h1 { margin: 0 0 14px; font-size: 28px; line-height: 1.3; } .trang-ss .loc-nhom { margin-bottom: 18px; }
+.thanh-ss { position: sticky; top: 71px; z-index: 10; margin: 16px 0; padding: 10px 16px; } .thanh-ss .trinh-phat { margin: 0; } .thanh-ss .so-buoc { margin: 0; min-width: 104px; text-align: center; }
+.luoi-ss { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+.o-ss { display: flex; flex-direction: column; padding: 14px 18px; } .o-ss header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; } .o-ss h2 { margin: 0; font-size: 20px; }
+.o-ss .ket { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; } .o-ss .ket span { background: var(--tim-nhat); color: var(--tim-dam); font-weight: 700; font-size: 14px; padding: 2px 10px; border-radius: 999px; }
+.o-ss .ket span.tot { background: var(--dung); color: #fff; }
+.o-ss .hinh { flex: 1; overflow-x: auto; } .o-ss .loi-ss { margin: 12px 0 0; padding: 8px 12px; min-height: 4.2em; font-size: 14px; line-height: 1.5; background: var(--tim-nhat); border-radius: 8px; }
+.o-ss .phu-de { display: none; }
+.o-ss table.trang td { min-width: 26px; height: 40px; font-size: 16px; } .o-ss table.trang th { font-size: 12.5px; padding-right: 6px; } .o-ss table.trang .luot td { font-size: 11.5px; height: 22px; } .o-ss table.trang .chuoi-trang td { height: 30px; }
+.o-ss table.trang .khoanh-trang { min-width: 25px; height: 25px; padding: 0 2px; } .o-ss table.trang .sua { min-width: 22px; height: 22px; padding: 0 2px; } .o-ss table.trang sup { font-size: 10.5px; left: calc(50% + 4px); top: -5px; }
+.o-ss table.trang .khoanh-trang + sup, .o-ss table.trang .sua + sup { left: calc(50% + 7px); top: -8px; } .o-ss table.trang .next td { height: 28px; font-size: 15px; } .o-ss .dem { min-width: 20px; height: 20px; font-size: 12px; } .o-ss .pf { margin-top: 10px; } .o-ss .pf b { font-size: 15px; }
+.o-ss table.fit, .o-ss .ram { min-width: 0; } .o-ss table.fit td { min-width: 62px; padding: 4px 6px; } .o-ss table.fit th { padding: 4px 8px; }
+.ket-ss h2 { font-size: 20px; } .ket-ss h3 { margin: 18px 0 8px; font-size: 15px; } .ket-ss h3:first-of-type { margin-top: 0; } .ket-ss p { margin: 14px 0 0; }
+.cot-ss { display: grid; grid-template-columns: 84px minmax(0,1fr); align-items: center; gap: 6px 12px; font-size: 15px; font-weight: 600; } .cot-ss div { display: flex; align-items: center; gap: 10px; }
+.cot-ss i { height: 20px; min-width: 4px; background: var(--tim-vua); border: 2px solid var(--den); border-radius: 5px; } .cot-ss .tot i { background: var(--dung); } .cot-ss .tot b { color: var(--dung); }
+.rong-ss { margin-top: 20px; } .rong-ss .nhom-cot { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 8px 40px; } .rong-ss h3 { margin-top: 0; }

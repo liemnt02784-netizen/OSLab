@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSLab | Giải bài hệ điều hành từng bước</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='28' height='28' fill='%236D34D6' stroke='%231A1033' stroke-width='3'/><path d='M8 11h9M12 21h12' stroke='white' stroke-width='4'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/nen.css">
+  <link rel="stylesheet" href="css/dropdown.css">
+  <link rel="stylesheet" href="css/trang-chu.css">
+  <link rel="stylesheet" href="css/huong-dan.css">
+  <link rel="stylesheet" href="css/man-hinh-nho.css">
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="index.html">OS<span>Lab</span></a>
+    <nav class="dieu-huong"><a href="index.html" class="dang-chon" aria-current="page">Trang chủ</a><a href="hoc.html">Bài học</a><a href="so-sanh.html">So sánh</a></nav>
+    <button type="button" class="nut-huong-dan" id="nut-huong-dan" aria-label="Hướng dẫn sử dụng"><b aria-hidden="true">?</b><span>Hướng dẫn</span></button>
+  </header>
+  <section class="mo-dau"><div class="mo-dau-trong">
+    <h1>Giải bài hệ điều hành <span>từng bước như thầy</span></h1>
+    <div class="o-tim"><input id="tim" type="search" placeholder="Tìm thuật toán, ví dụ: CLOCK..." aria-label="Tìm thuật toán"></div>
+  </div></section>
+  <main class="noi-dung-chu">
+    <div class="loc-nhom" id="loc-nhom" role="group" aria-label="Lọc theo chủ đề"></div>
+    <div id="danh-sach-nhom"></div>
+    <p class="khong-thay" id="khong-thay" hidden>Không tìm thấy thuật toán nào phù hợp.</p>
+  </main>
+  <footer class="chan-trang">
+    <div class="chan-trong">
+      <div>
+        <a class="logo" href="index.html">OS<span>Lab</span></a>
+        <p>Giải bài hệ điều hành từng bước, có hình vẽ, chạy thử với đề của bạn và chỉ ra chỗ dễ sai.</p>
+      </div>
+      <nav aria-label="Các nhóm bài">
+        <h2>Nhóm bài</h2>
+        <ul id="chan-nhom"></ul>
+      </nav>
+      <div>
+        <h2>Thực hiện bởi</h2>
+        <p class="chan-ten">Nguyễn Thành Liêm</p>
+        <p>Môn Lý thuyết hệ điều hành (MT221DV01), làm theo bài giảng và bài thực hành.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/mien/cap-phat.js"></script>
+  <script src="js/mien/thay-trang.js"></script>
+  <script src="js/mien/dia.js"></script>
+  <script src="js/mien/dieu-phoi.js"></script>
+  <script src="js/ung-dung/danh-muc.js"></script>
+  <script src="js/giao-dien/noi-dung/mo-ta.js"></script>
+  <script src="js/giao-dien/noi-dung/hinh-the.js"></script>
+  <script src="js/giao-dien/noi-dung/hinh-nhom.js"></script>
+  <script src="js/giao-dien/noi-dung/huong-dan.js"></script>
+  <script src="js/giao-dien/thanh-phan/huong-dan.js"></script>
+  <script src="js/giao-dien/trang/trang-chu.js"></script>
+</body>
+</html>

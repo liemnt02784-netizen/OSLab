@@ -1,0 +1,14 @@
+/* ---------- hình nhóm ---------- */
+.hinh-nhom { flex: none; width: 44px; height: 44px; padding: 3px; background: #EBE1FD; border: 2px solid var(--den); border-radius: 10px; box-shadow: 2px 2px 0 var(--den); }
+
+/* ---------- hướng dẫn: nút trên header, ô sáng và thẻ lời ---------- */
+.nut-huong-dan { flex: none; margin-left: auto; display: flex; align-items: center; gap: 7px; padding: 4px 14px 4px 5px; background: #fff; color: var(--den); border: 2px solid var(--den); border-radius: 999px; box-shadow: 2px 2px 0 var(--den); font-weight: 700; font-size: 14px; white-space: nowrap; }
+.nut-huong-dan:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--den); }
+.nut-huong-dan b { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; background: var(--tim); color: #fff; font-size: 14px; line-height: 1; }
+.nut-huong-dan + .nut-menu { margin-left: 0; }
+.hd-nen { position: fixed; inset: 0; z-index: 50; }
+.hd-den { position: fixed; z-index: 51; border: 3px solid var(--tim-vua); border-radius: 14px; box-shadow: 0 0 0 9999px rgba(26,16,51,.66); pointer-events: none; transition: top .2s, left .2s, width .2s, height .2s; }
+.hd-the { position: fixed; z-index: 52; padding: 16px 18px; background: #fff; border: 2.5px solid var(--den); border-radius: 14px; box-shadow: 6px 6px 0 var(--den); }
+.hd-the .hinh-nhom { float: right; margin-left: 12px; }
+.hd-so { font-size: 13px; font-weight: 600; color: var(--tim); } .hd-the h3 { margin: 2px 0 6px; font-size: 18px; line-height: 1.35; } .hd-the p { margin: 0 0 16px; font-size: 15px; line-height: 1.55; } .hd-the p b { color: var(--tim-dam); }
+.hd-nut { display: flex; align-items: center; gap: 8px; } .hd-nut span { flex: 1; } .hd-nut .nut { padding: 6px 12px; }

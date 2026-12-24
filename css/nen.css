@@ -1,0 +1,46 @@
+/* OSLab: layout theo AlgoViet, màu tím trắng, viền đậm và bóng cứng */
+:root {
+  --den: #1A1033; --tim: #6D34D6; --tim-dam: #3B1782; --tim-vua: #C9B3FA; --tim-nhat: #F0E9FE;
+  --chu: #2A2140; --chu-phu: #6A6080; --vien: #DDD3F0; --cho: #D9700B; --dung: #15803D; --sai: #C81E1E;
+  --bong: 4px 4px 0 var(--den); --bong-nho: 3px 3px 0 var(--den);
+  --font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { font: 16px/1.6 var(--font); color: var(--chu); background: #fff; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #A78BFA; outline-offset: 2px; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -.3px; color: var(--tim-dam); }
+sub, sup { font-size: .7em; line-height: 0; }
+
+/* ---------- thanh trên ---------- */
+.thanh-tren { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; height: 60px; padding: 0 24px; background: var(--tim); color: #fff; border-bottom: 3px solid var(--den); box-shadow: 0 4px 0 var(--den); }
+.logo { font-size: 24px; font-weight: 800; color: #fff; text-decoration: none; }
+.logo span { color: #DCCBFF; }
+.dieu-huong { display: flex; gap: 6px; }
+.dieu-huong a { color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 8px; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.dieu-huong a:hover, .dieu-huong a.dang-chon { background: rgba(255,255,255,.18); }
+.nut-menu { display: none; margin-left: auto; background: #fff; color: var(--den); border: 2px solid var(--den); border-radius: 999px; box-shadow: 2px 2px 0 var(--den); font-weight: 700; font-size: 14px; padding: 4px 12px; }
+
+/* ---------- khối dùng chung ---------- */
+.the { background: #fff; border: 2.5px solid var(--den); border-radius: 14px; box-shadow: var(--bong); padding: 18px 20px; min-width: 0; }
+.the h2 { margin: 0 0 12px; font-size: 17px; }
+.nut { display: inline-block; border: 2px solid var(--den); border-radius: 10px; background: #fff; color: var(--tim-dam); font-weight: 600; font-size: 15px; padding: 7px 14px; box-shadow: var(--bong-nho); text-decoration: none; transition: transform .08s, box-shadow .08s, background .15s; }
+.nut:hover { background: var(--tim-nhat); transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--den); }
+.nut:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--den); }
+.nut-chinh { background: var(--tim); color: #fff; } .nut-chinh:hover { background: #5A27B8; }
+.nut-nho { font-size: 14px; padding: 5px 12px; }
+.huy-hieu { background: var(--tim-nhat); color: var(--tim); font-weight: 600; font-size: 14px; padding: 2px 10px; border-radius: 999px; }
+.o { border: 2px solid var(--den); border-radius: 10px; background: #fff; box-shadow: var(--bong-nho); padding: 8px 12px; font: 15px var(--font-code); min-width: 0; max-width: 100%; }
+.o:focus { outline: none; border-color: var(--tim); box-shadow: 3px 3px 0 var(--tim); }
+.chon { display: flex; flex-wrap: wrap; gap: 8px; }
+.chon button { border: 2px solid var(--den); border-radius: 10px; background: #fff; padding: 6px 13px; font-weight: 600; font-size: 14.5px; }
+.chon button:hover { background: var(--tim-nhat); }
+.chon button[aria-pressed="true"] { background: var(--tim); color: #fff; box-shadow: var(--bong-nho); }
+.cong-tac { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 15px; line-height: 1.4; padding: 7px 0; }
+.cong-tac input { appearance: none; flex: none; position: relative; width: 42px; height: 24px; margin: 0; border-radius: 999px; background: #CFC6E0; cursor: pointer; transition: background .2s; }
+.cong-tac input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.cong-tac input:checked { background: var(--tim); } .cong-tac input:checked::after { transform: translateX(18px); }

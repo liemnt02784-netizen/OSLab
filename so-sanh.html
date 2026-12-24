@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>So sánh thuật toán | OSLab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='28' height='28' fill='%236D34D6' stroke='%231A1033' stroke-width='3'/><path d='M8 11h9M12 21h12' stroke='white' stroke-width='4'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/nen.css">
+  <link rel="stylesheet" href="css/dropdown.css">
+  <link rel="stylesheet" href="css/hoc.css">
+  <link rel="stylesheet" href="css/hinh-ve.css">
+  <link rel="stylesheet" href="css/so-sanh.css">
+  <link rel="stylesheet" href="css/trang-chu.css">
+  <link rel="stylesheet" href="css/huong-dan.css">
+  <link rel="stylesheet" href="css/man-hinh-nho.css">
+</head>
+<body>
+  <header class="thanh-tren">
+    <a class="logo" href="index.html">OS<span>Lab</span></a>
+    <nav class="dieu-huong"><a href="index.html">Trang chủ</a><a href="hoc.html">Bài học</a><a href="so-sanh.html" class="dang-chon" aria-current="page">So sánh</a></nav>
+    <button type="button" class="nut-huong-dan" id="nut-huong-dan" aria-label="Hướng dẫn sử dụng"><b aria-hidden="true">?</b><span>Hướng dẫn</span></button>
+  </header>
+  <main class="trang-ss">
+    <h1>So sánh thuật toán</h1>
+    <div class="loc-nhom" id="chon-bai" role="group" aria-label="Chọn nhóm thuật toán"></div>
+    <div class="the de" id="the-de">
+      <div class="dong" id="chon-hai" hidden>
+        <div class="nhom"><label for="ss-a-nut">So sánh</label><div id="ss-a"></div></div>
+        <div class="nhom"><label for="ss-b-nut">với</label><div id="ss-b"></div></div>
+      </div>
+      <div class="nhom"><label for="chon-mau-nut">Đề mẫu</label><div id="chon-mau"></div></div>
+      <div id="form"></div>
+      <p class="loi" id="loi" role="alert"></p>
+    </div>
+    <div id="ket-qua">
+      <div class="the thanh-ss"><div id="dieu-khien"></div></div>
+      <div class="chu-thich" id="chu-thich"></div>
+      <div class="luoi-ss" id="luoi"></div>
+      <div id="duoi-luoi"></div>
+    </div>
+  </main>
+  <script src="js/mien/cap-phat.js"></script>
+  <script src="js/mien/thay-trang.js"></script>
+  <script src="js/mien/dia.js"></script>
+  <script src="js/mien/dieu-phoi.js"></script>
+  <script src="js/ung-dung/so.js"></script>
+  <script src="js/ung-dung/danh-muc.js"></script>
+  <script src="js/ung-dung/giai.js"></script>
+  <script src="js/ung-dung/trinh-phat.js"></script>
+  <script src="js/giao-dien/ve/chung.js"></script>
+  <script src="js/giao-dien/ve/cap-phat.js"></script>
+  <script src="js/giao-dien/ve/thay-trang.js"></script>
+  <script src="js/giao-dien/ve/dia.js"></script>
+  <script src="js/giao-dien/ve/dieu-phoi.js"></script>
+  <script src="js/giao-dien/bai/o-nhap.js"></script>
+  <script src="js/giao-dien/bai/cap-phat.js"></script>
+  <script src="js/giao-dien/bai/thay-trang.js"></script>
+  <script src="js/giao-dien/bai/dia.js"></script>
+  <script src="js/giao-dien/bai/dieu-phoi.js"></script>
+  <script src="js/giao-dien/bai/tong-hop.js"></script>
+  <script src="js/giao-dien/noi-dung/hinh-nhom.js"></script>
+  <script src="js/giao-dien/noi-dung/huong-dan.js"></script>
+  <script src="js/giao-dien/thanh-phan/dropdown.js"></script>
+  <script src="js/giao-dien/thanh-phan/dieu-khien.js"></script>
+  <script src="js/giao-dien/thanh-phan/form-de.js"></script>
+  <script src="js/giao-dien/thanh-phan/huong-dan.js"></script>
+  <script src="js/giao-dien/trang/so-sanh.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+/* ---------- dropdown dùng chung (js/giao-dien/thanh-phan/dropdown.js) ---------- */
+.dropdown { position: relative; display: inline-block; max-width: 100%; }
+.dropdown-nut { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 6px 7px 6px 13px; font: 600 15px/1.5 var(--font); text-align: left; }
+.dropdown-nut:hover { background: var(--tim-nhat); }
+.dropdown-nut[aria-expanded="true"] { background: var(--tim-nhat); border-color: var(--tim); box-shadow: 3px 3px 0 var(--tim); }
+.dropdown-chu { display: grid; min-width: 0; } .dropdown-chu span { grid-area: 1 / 1; white-space: nowrap; } .dropdown-chu .an { visibility: hidden; }
+.dropdown-nut i { flex: none; display: grid; width: 25px; height: 25px; background: var(--tim); border: 2px solid var(--den); border-radius: 7px; transition: transform .15s; }
+.dropdown svg { width: 100%; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dropdown-nut[aria-expanded="true"] i { transform: rotate(180deg); }
+.dropdown-ds { position: absolute; z-index: 15; top: calc(100% + 8px); left: 0; min-width: 100%; width: max-content; max-width: min(320px, 90vw); max-height: 288px; overflow-y: auto; margin: 0; padding: 5px; list-style: none; background: #fff; border: 2.5px solid var(--den); border-radius: 12px; box-shadow: var(--bong); animation: dropdown-mo .12s ease-out; }
+.dropdown.len .dropdown-ds { top: auto; bottom: calc(100% + 8px); } .dropdown.phai .dropdown-ds { left: auto; right: 0; }
+.dropdown-ds li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 7px 10px; border-radius: 7px; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--chu); cursor: pointer; }
+.dropdown-ds li + li { margin-top: 2px; } .dropdown-ds li.tro { background: var(--tim-nhat); color: var(--tim-dam); }
+.dropdown-ds li svg { flex: none; width: 18px; height: 18px; visibility: hidden; } .dropdown-ds li[aria-selected="true"] { background: var(--tim); color: #fff; } .dropdown-ds li[aria-selected="true"] svg { visibility: visible; } .dropdown-ds li.tro[aria-selected="true"] { background: #5A27B8; }
+@keyframes dropdown-mo { from { opacity: 0; transform: translateY(-5px); } }

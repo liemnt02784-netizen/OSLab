@@ -1,0 +1,22 @@
+/* Màn hình nhỏ, nạp sau cùng */
+@media (max-width: 1000px) { .chu-de { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 24px 0; } .chu-de-dau p { margin-bottom: 10px; } .luoi-the { grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 18px; } }
+@media (max-width: 900px) {
+  .luoi-ss { grid-template-columns: minmax(0,1fr); }
+  .bo-cuc { grid-template-columns: minmax(0,1fr); }
+  .thanh-ben { display: none; position: static; height: auto; border-right: 0; border-bottom: 2.5px solid var(--den); } .thanh-ben.mo { display: block; }
+  .nut-menu { display: block; } .noi-dung { padding: 20px 16px 48px; } .tab { margin-left: 0; }
+}
+@media (max-width: 700px) {
+  .trang-ss { padding: 16px 16px 44px; } .thanh-ss { padding: 8px 10px; } .thanh-ss .toc-do, .thanh-ss .nut-dau, .thanh-ss .nut-cuoi { display: none; } .thanh-ss .so-buoc { flex: 1; } .thanh-ss .tien-do { flex-basis: 100%; } .o-ss { padding: 12px; }
+  .chan-trong { grid-template-columns: minmax(0,1fr); gap: 26px; padding: 28px 18px 32px; }
+  .thanh-tren { gap: 10px; padding: 0 14px; } .logo { font-size: 21px; } .dieu-huong a { padding: 6px 8px; font-size: 14px; }
+  .mo-dau-trong { flex-direction: column; align-items: stretch; padding: 16px; } .mo-dau h1 { font-size: 22px; } .o-tim { flex: none; }
+  .noi-dung-chu { padding: 14px 16px 40px; } .loc-nhom { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .the { padding: 14px; } .dau-trang h1 { font-size: 24px; } .de .nhom:has(> .dai), .de .nhom:has(> .dropdown), .de .dai, .de .dong:has(.dai) { width: 100%; } .bang-nhap .dai { width: 146px; }
+  .san-khau { padding: 12px 10px; } .giai-thich { padding: 10px 12px; gap: 10px; flex-direction: column; } .giai-thich p { min-height: 4.8em; }
+  .trinh-phat { gap: 10px; } .trinh-phat .nut { padding: 7px 10px; } .trinh-phat .nut-chinh { flex: 1; min-width: 100px; } .goi-y-phim { display: none; } .ly-thuyet { padding: 18px; }
+}
+@media (max-width: 700px) { .nut-huong-dan { padding: 4px; } .nut-huong-dan span { display: none; } .hd-the { padding: 14px; } }
+@media (max-width: 480px) { .thanh-tren:has(.nut-menu) { gap: 7px; } .thanh-tren:has(.nut-menu) .dieu-huong { gap: 2px; } .nut-menu { flex: none; padding: 4px 11px; } .nut-menu span { display: none; } .dieu-huong { gap: 0; } .thanh-tren:has(.nut-menu) .dieu-huong a:first-child { display: none; } }  /* logo cũng về trang chủ */
+@media (max-width: 400px) { .thanh-tren { gap: 6px; padding: 0 10px; } .dieu-huong a { padding: 6px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
